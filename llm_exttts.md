@@ -79,7 +79,6 @@ void tts_setup(String llm_work_id){
         [&work_id](m5_module_llm::ResponseMsg_t& msg) {
             // Copy work id
             work_id = msg.work_id;
-//            M5.Display.printf(msg.raw_msg.c_str());
         },
         5000);
     tts_work_id = work_id;
@@ -89,4 +88,14 @@ void tts_setup(String llm_work_id){
 ```
 KWS-VAD-Whisper-LLM-exttts と繋いで、ウエイクワードから日本語の会話を一往復するサンプルコードとしては、[これ](https://gist.github.com/nyasu3w/d23a510ee587c77b886af507c76f74e3)など。
 
+## 声の追加・変更
+open_jtalkのデフォルトの音声ではない他の音声を利用することが出来る。今のところソースの書き換えを伴うが、
+[ここ](https://github.com/nyasu3w/StackFlow/blob/d275241f7d68cd0ab43f558b2fbe3298bdbede66/projects/llm_framework/main_exttts/src/main.cpp#L30)のように追加音声のパスを定義した後、[このようなif文](https://github.com/nyasu3w/StackFlow/blob/d275241f7d68cd0ab43f558b2fbe3298bdbede66/projects/llm_framework/main_exttts/src/main.cpp#L139)を追加する。Arduino側からは、if文で定義した名前を上記サンプルtts_setup()のコメントアウトされた行のように、`doc["data"]["cmdparam"] = "voice2";`と指定することで、その音声を使うことになる。
 
+## 速度、音量の変更
+上記サンプルでも設定している、speedとvolumeパラメータを変更する。
+```
+        doc["data"]["speed"]    = 1.3;   // default: 1.0
+        doc["data"]["volume"]   = -30.0; // default 0.0 (db) 
+```
+speedはデフォルト速度が1.0で、数字を大きくすると口調が早くなる。volumeは単位がdBなので、数字が大きいほど音が大きくなり、0でデフォルト、負数で音が小さくなる。

@@ -87,4 +87,6 @@ void tts_setup(String llm_work_id){
 }
 
 ```
+KWS-VAD-Whisper-LLM-exttts と繋いで、ウエイクワードから日本語の会話を一往復するサンプルコードとしては、[これ](https://gist.github.com/nyasu3w/d23a510ee587c77b886af507c76f74e3)など。
+
 

@@ -9,6 +9,8 @@ melottsのソースからmelottsの実装を取っ払って、代わりにopen_j
 ビルドは、Linux(WSLでOK) [ここ](https://github.com/m5stack/StackFlow/tree/main/projects/llm_framework#compile)に書いてあるとおり。
 できあがりは、distディレクトリにある。つまり、dist/llm_extttsをModuleLLMの/opt/m5stack/binにコピーすることになる。
 
+なお、本家StackFlowに何らかの形で取り込まれる可能性があります（2025/2/1現在）
+
 ### open_jtalk 等の導入
 open_jtalkを呼び出しているのでそれをインストールする必要がある。また、出力のフォーマット変更にsoxを使うのでそれもインストールする必要がある。
 ModuleLLMがデバッグボードなど経由でネットワークに接続しているのなら、
@@ -49,5 +51,40 @@ WantedBy=multi-user.target
   systemctl start llm_exttts
 ```
 
+## Arduinoからの利用
+Arduino側のライブラリの対応は無い。M5Module-LLMライブラリを導入した状態で、以下のようにしてllm-llmと繋ぐと、qwenやllamaなどのLLMの出力をllm-llm経由でTTSでしゃべるようになる。与えるllm_work_idは、` llm_work_id = module_llm.llm.setup(config);` で得られるものである。
+```
+void tts_setup(String llm_work_id){
+    String cmd;
+    {
+        JsonDocument doc;
+        doc["request_id"]              = "exttts_setup";
+        doc["work_id"]                 = "exttts";
+        doc["action"]                  = "setup";
+        doc["object"]                  = "exttts.setup";
+        doc["data"]["model"]           = "n/a";
+        doc["data"]["response_format"] = "tts.wav";
+        doc["data"]["enoutput"]        = false;
+        doc["data"]["cmdtype"]         = "open_jtalk";
+//        doc["data"]["cmdparam"]        = "voice2";
+        doc["data"]["speed"]           = 1.3;   // default: 1.0
+        doc["data"]["volume"]          = -30.0; // default 0.0 (db) 
+        doc["data"]["input"] = llm_work_id;
 
-Arduino側のライブラリの対応は無い。M5Module-LLMライブラリを導入した状態で、以下のようにして
+        serializeJson(doc, cmd);
+    }
+    String work_id;
+    module_llm.msg.sendCmdAndWaitToTakeMsg(
+        cmd.c_str(), "exttts_setup",
+        [&work_id](m5_module_llm::ResponseMsg_t& msg) {
+            // Copy work id
+            work_id = msg.work_id;
+//            M5.Display.printf(msg.raw_msg.c_str());
+        },
+        5000);
+    tts_work_id = work_id;
+    M5.Display.printf(">>link llm:%s, tts: %s\n", llm_work_id, tts_work_id.c_str());
+}
+
+```
+

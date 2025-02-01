@@ -92,6 +92,10 @@ KWS-VAD-Whisper-LLM-exttts と繋いで、ウエイクワードから日本語�
 open_jtalkのデフォルトの音声ではない他の音声を利用することが出来る。今のところソースの書き換えを伴うが、
 [ここ](https://github.com/nyasu3w/StackFlow/blob/d275241f7d68cd0ab43f558b2fbe3298bdbede66/projects/llm_framework/main_exttts/src/main.cpp#L30)のように追加音声のパスを定義した後、[このようなif文](https://github.com/nyasu3w/StackFlow/blob/d275241f7d68cd0ab43f558b2fbe3298bdbede66/projects/llm_framework/main_exttts/src/main.cpp#L139)を追加する。Arduino側からは、if文で定義した名前を上記サンプルtts_setup()のコメントアウトされた行のように、`doc["data"]["cmdparam"] = "voice2";`と指定することで、その音声を使うことになる。
 
+[音声合成OpenJTalkをインストールする（ボイス70種）](https://ytyaru.hatenablog.com/entry/2022/05/22/000000)](https://ytyaru.hatenablog.com/entry/2022/05/22/000000) が参考になるかも
+
+2025/2/1時点のソースは、tohoku-f01-neutralが導入された状態になっているので、ソースの通りそれが/usr/share/hts-voice/にあるなら、cmdparamにvoice2を指定するとこれでしゃべる。
+
 ## 速度、音量の変更
 上記サンプルでも設定している、speedとvolumeパラメータを変更する。
 ```

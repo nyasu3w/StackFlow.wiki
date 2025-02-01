@@ -16,7 +16,7 @@ ModuleLLMがデバッグボードなど経由でネットワークに接続し�
 apt install open-jtalk open-jtalk-mecab-naist-jdic hts-voice-nitech-jp-atr503-m001 sox
 ```
 ネットワーク接続していない状態では、依存パッケージの多いsoxのインストールが面倒だと思われる。
-soxの役割は、モノラルの音声をステレオに増倍しているだけなので、同じことがもっと楽に出来るならソースの(コマンドライン)[https://github.com/nyasu3w/StackFlow/blob/d275241f7d68cd0ab43f558b2fbe3298bdbede66/projects/llm_framework/main_exttts/src/main.cpp#L25]書き換えで何とかなるでしょう。
+soxの役割は、モノラルの音声をステレオに増倍しているだけなので、同じことがもっと楽に出来るならソースの [コマンドライン](https://github.com/nyasu3w/StackFlow/blob/d275241f7d68cd0ab43f558b2fbe3298bdbede66/projects/llm_framework/main_exttts/src/main.cpp#L25) 書き換えで何とかなるでしょう。
 
 ### ModuleLLMで自動起動
 自動起動するためには、systemdのサービスを作成する。

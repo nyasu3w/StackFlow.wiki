@@ -137,7 +137,7 @@ extttsにrpcの口を定義する。コンストラクタ
         return LLM_NONE;
     }
 ```
-Arduino側からキックするコード。
+Arduino側からキックするコード。cmdがstopまたはresume
 ```
 void send_command_to_tts(const char* cmd)
 {

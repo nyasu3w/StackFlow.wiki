@@ -106,5 +106,58 @@ speedはデフォルト速度が1.0で、数字を大きくすると口調が早
 
 # 今後やりたいこと
 やるかどうかは分かりません。出来るかどうかも分かりません
-- 再生の途中停止
+- 再生の途中停止 →できた
 - llmと繋ぐのではなくて別ルート（Arduino側からシリアルやport10001など）でしゃべる (melottsから持ってきてるかも？）
+  →stop/resumeと同様に出来そう
+
+## 再生の途中停止
+extttsにrpcの口を定義する。コンストラクタ
+```
+    llm_tts() : StackFlow("exttts")
+    {
+        task_count_ = 1;
+        rpc_ctx_->register_rpc_action("stop",
+                       std::bind(&llm_tts::stop, this, std::placeholders::_1, std::placeholders::_2));
+        rpc_ctx_->register_rpc_action("resume",
+                       std::bind(&llm_tts::resume, this, std::placeholders::_1, std::placeholders::_2));
+    }
+```
+コンストラクタで登録したメンバ関数
+```
+    std::string  stop(pzmq *_pzmq, const std::string &rawdata)
+    {
+        SLOGI("llm_tts::stop");
+        stopping=true;
+        return LLM_NONE;
+    }
+    std::string resume(pzmq *_pzmq, const std::string &rawdata)
+    {
+        SLOGI("llm_tts::resume");
+        stopping=false;
+        return LLM_NONE;
+    }
+```
+Arduino側からキックするコード。
+```
+void send_command_to_tts(const char* cmd)
+{
+    String jsonstr;
+    M5.Display.setTextColor(TFT_WHITE);
+    M5.Display.printf("\n>>> %s\n",cmd);
+    {
+        JsonDocument doc;
+        doc["request_id"]              = "tts_command";
+        doc["work_id"]                 = tts_work_id;
+        doc["action"]                  = cmd;
+
+        serializeJson(doc, jsonstr);
+    }
+    module_llm.msg.sendCmd(jsonstr.c_str());
+/* rpc先がjsonを返す（send()をreturnの前に呼ぶ）ならこっちかも
+    module_llm.msg.sendCmdAndWaitToTakeMsg(
+        jsonstr.c_str(), "tts_command", [](m5_module_llm::ResponseMsg_t& msg) {}, 5000);
+*/
+}
+```
+
+

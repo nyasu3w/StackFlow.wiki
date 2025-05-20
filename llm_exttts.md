@@ -8,7 +8,7 @@ melottsのソースからmelottsの実装を取っ払って、代わりにopen_j
 ビルドは、Linux(WSLでOK) [ここ](https://github.com/m5stack/StackFlow/tree/main/projects/llm_framework#compile)に書いてあるとおり。
 できあがりは、distディレクトリにある。つまり、dist/llm_extttsをModuleLLMの/opt/m5stack/binにコピーすることになる。
 
-なお、本家StackFlowに何らかの形で取り込まれる可能性があります（2025/2/1現在）
+~~なお、本家StackFlowに何らかの形で取り込まれる可能性があります（2025/2/1現在）~~
 
 ## open_jtalk 等の導入
 open_jtalkを呼び出しているのでそれをインストールする必要がある。また、出力のフォーマット変更にsoxを使うのでそれもインストールする必要がある。

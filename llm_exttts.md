@@ -1,5 +1,5 @@
 # llm_extttsとは
-melottsのソースからmelottsの実装を取っ払って、代わりにopen_jtalkの起動（shell経由）を詰めたもの。
+llm_melottsのソースからmelottsの実装を取っ払って、代わりにopen_jtalkの起動（shell経由）を詰めたもの。
 日本語でしゃべることが出来る。
 
 # インストール
@@ -7,6 +7,8 @@ melottsのソースからmelottsの実装を取っ払って、代わりにopen_j
 本家では無く、llm_extttsの入ったここのプロジェクトの[dev_nブランチ](https://github.com/nyasu3w/StackFlow/tree/dev_n)をビルドしてllm_extttsを作成する。これをModuleLLMの、/opt/m5stack/binに配置する。
 ビルドは、Linux(WSLでOK) [ここ](https://github.com/m5stack/StackFlow/tree/main/projects/llm_framework#compile)に書いてあるとおり。
 できあがりは、distディレクトリにある。つまり、dist/llm_extttsをModuleLLMの/opt/m5stack/binにコピーすることになる。
+
+当方で作った物が、dev_n_binブランチの[distrフォルダ](https://github.com/nyasu3w/StackFlow/tree/dev_n_bin/projects/llm_framework/distr)に置いてあったりもするが、めんどくさいとここは更新されないので注意
 
 ~~なお、本家StackFlowに何らかの形で取り込まれる可能性があります（2025/2/1現在）~~
 

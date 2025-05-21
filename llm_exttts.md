@@ -10,6 +10,8 @@ llm_melottsのソースからmelottsの実装を取っ払って、代わりにop
 
 当方で作った物が、dev_n_binブランチの[distrフォルダ](https://github.com/nyasu3w/StackFlow/tree/dev_n_bin/projects/llm_framework/distr)に置いてあったりもするが、めんどくさいとここは更新されないので注意
 
+試しにdebを作ってみました。[llm-exttts0.0.1](https://github.com/nyasu3w/StackFlow/releases/tag/0.0.1) apt upgradeが動く環境で`dpkg -i llm-exttts-0.0.1-arm64.deb` 。
+
 ~~なお、本家StackFlowに何らかの形で取り込まれる可能性があります（2025/2/1現在）~~
 
 ## open_jtalk 等の導入

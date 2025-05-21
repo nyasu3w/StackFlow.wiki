@@ -26,7 +26,7 @@ soxの役割は、モノラルの音声をステレオに増倍しているだ�
 - /lib/systemd/system などに、llm-exttts.service というファイルを作成し、中身を以下のようにする。
 ```
 [Unit]
-Description=llm-sys Service
+Description=llm-exttts Service
 After=llm-sys.service
 Requires=llm-sys.service
 
